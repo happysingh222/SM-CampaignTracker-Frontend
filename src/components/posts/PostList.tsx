@@ -24,10 +24,20 @@ const PostList = () => {
   const { data: campaigns } = useCampaigns();
   const deletePost = useDeletePost();
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const getCampaignName = (campaignId: string) => {
     const campaign = campaigns?.find((c) => c.id === campaignId);
     return campaign?.name ?? "Unknown Campaign";
+  };
+
+  const handleDelete = async (id: string) => {
+    setDeletingId(id);
+    try {
+      await deletePost.mutateAsync(id);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -74,8 +84,8 @@ const PostList = () => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => deletePost.mutate(post.id)}
-                      disabled={deletePost.isPending}
+                      onClick={() => handleDelete(post.id)}
+                      disabled={deletingId === post.id}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
