@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CampaignSummary } from "@/lib/api";
 import { useCampaigns, useDeleteCampaign } from "@/hooks/useApi";
-import { Plus, Trash2, Edit, X } from "lucide-react";
+import { Plus, Trash2, Edit } from "lucide-react";
 import { useState } from "react";
 import CampaignDialog from "./CampaignDialog";
 
@@ -104,27 +104,13 @@ const CampaignList = () => {
                   <TableRow key={campaign.id}>
                     <TableCell className="font-medium">{campaign.name}</TableCell>
                     <TableCell>
-                      <Badge variant="outline" className={`${getPlatformColor(campaign.platform)} text-white border-0 pr-1`}>
+                      <Badge variant="outline" className={`${getPlatformColor(campaign.platform)} text-white border-0`}>
                         {campaign.platform}
-                        <button
-                          onClick={() => handleDelete(campaign.id)}
-                          disabled={deletingId === campaign.id}
-                          className="ml-1 hover:bg-white/20 rounded-full p-0.5"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline" className={`${getStatusColor(campaign.status)} pr-1`}>
+                      <Badge variant="outline" className={getStatusColor(campaign.status)}>
                         {campaign.status}
-                        <button
-                          onClick={() => handleDelete(campaign.id)}
-                          disabled={deletingId === campaign.id}
-                          className="ml-1 hover:bg-black/10 rounded-full p-0.5"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-mono">
