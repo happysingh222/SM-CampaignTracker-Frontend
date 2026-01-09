@@ -11,10 +11,20 @@ const ExpenseList = () => {
   const { data: campaigns } = useCampaigns();
   const deleteExpense = useDeleteExpense();
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const getCampaignName = (campaignId: string) => {
     const campaign = campaigns?.find((c) => c.id === campaignId);
     return campaign?.name ?? "Unknown Campaign";
+  };
+
+  const handleDelete = async (id: string) => {
+    setDeletingId(id);
+    try {
+      await deleteExpense.mutateAsync(id);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -66,8 +76,8 @@ const ExpenseList = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => deleteExpense.mutate(expense.id)}
-                        disabled={deleteExpense.isPending}
+                        onClick={() => handleDelete(expense.id)}
+                        disabled={deletingId === expense.id}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>

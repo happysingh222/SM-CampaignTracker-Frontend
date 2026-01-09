@@ -46,6 +46,7 @@ const CampaignList = () => {
   const deleteCampaign = useDeleteCampaign();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<CampaignSummary | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const handleEdit = (campaign: CampaignSummary) => {
     setEditingCampaign(campaign);
@@ -55,6 +56,15 @@ const CampaignList = () => {
   const handleAdd = () => {
     setEditingCampaign(null);
     setDialogOpen(true);
+  };
+
+  const handleDelete = async (id: string) => {
+    setDeletingId(id);
+    try {
+      await deleteCampaign.mutateAsync(id);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -118,8 +128,8 @@ const CampaignList = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => deleteCampaign.mutate(campaign.id)}
-                          disabled={deleteCampaign.isPending}
+                          onClick={() => handleDelete(campaign.id)}
+                          disabled={deletingId === campaign.id}
                         >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
