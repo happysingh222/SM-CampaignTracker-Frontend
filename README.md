@@ -1,73 +1,115 @@
-# Welcome to your Lovable project
+# Social Media Campaign Management – Frontend
 
-## Project info
+    A modern React-based frontend for managing social media campaigns, posts, expenses, and analytics.
+    This application consumes a REST API backend and provides a clean, responsive UI for full CRUD operations and dashboard reporting.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+# Overview
 
-## How can I edit this code?
+    # The frontend is designed to demonstrate:
+        . End-to-end CRUD workflows integrated with a live backend
+        . Real-time data updates reflected in dashboards
+        . Clean component structure and state management
+        . Production-ready build and deployment setup
 
-There are several ways of editing your application.
+The application is framework-agnostic at the API layer and can work with any REST-compliant backend.
 
-**Use Lovable**
+# Core Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+# Campaign Management UI
+    . Create, view, update, and delete campaigns
+    . Campaign status, budget, and timeline visualization
 
-Changes made via Lovable will be committed automatically to this repo.
+# Post Management UI
+    . Manage posts under campaigns
+    . Update post status and scheduling
+    . Automatic refresh after CRUD operations
 
-**Use your preferred IDE**
+# Expense Tracking UI
+    . Add and delete expenses linked to campaigns
+    . Real-time spend updates
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+# Dashboard & Reporting
+    . Summary metrics (campaigns, posts, expenses)
+    . Campaign-wise spend breakdown
+    . UI reflects database changes immediately after CRUD actions
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+# Tech Stack
+    React — Frontend library
+    Vite — Build tool and dev server
+    TypeScript — Type-safe development
+    Tailwind CSS — Utility-first styling
+    shadcn/ui — Reusable UI components
+    Axios / Fetch — API communication
 
-Follow these steps:
+# Project Structure
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+    .
+    ├── src/
+    │   ├── components/        # Reusable UI components
+    │   ├── pages/             # Application pages / views
+    │   ├── services/          # API service layer
+    │   ├── hooks/             # Custom React hooks
+    │   ├── types/             # TypeScript types
+    │   └── main.tsx           # App entry point
+    ├── public/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.ts
+    ├── tailwind.config.ts
+    ├── .env.example
+    └── README.md
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Environment Setup
+# Prerequisites
+    Node.js 18+
+    npm or yarn
+    Backend API running (local or deployed)
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Installation
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+    1. Clone Repository
+        git clone <repository-url>
+        cd <repository-name>
+    2. Install Dependencies
+        npm install
 
-**Edit a file directly in GitHub**
+# Environment Variables
+    Create a .env file in the project root:
+    VITE_API_BASE_URL=https://your-backend-url/api
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+# Running Locally
+    npm run dev
+    
+# Build for Production
+    npm run build
 
-**Use GitHub Codespaces**
+# Preview production build:
+    npm run preview
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Deployment
+    The frontend is designed for deployment on modern static hosting platforms such as:
+        Vercel
+        Netlify
+        Cloudflare Pages
 
-## What technologies are used for this project?
+# Typical Deployment Steps
+    Push code to a public Git repository
+    Import repository into hosting platform
+    Configure environment variables (VITE_API_BASE_URL)
+    Deploy
+After deployment, the application serves as the live UI for the backend APIs.
 
-This project is built with:
+# How to Test (Quick)
+    Open the deployed frontend URL
+    Create a campaign from the UI
+    Add posts and expenses
+    Update and delete records
+    Navigate to dashboard and verify live data updates
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Purpose of This Project
+    This frontend was built as part of a technical evaluation to demonstrate:
+        React application architecture
+        API-driven UI development
+        CRUD workflows
+        Data visualization readiness
+        Production deployment practices
